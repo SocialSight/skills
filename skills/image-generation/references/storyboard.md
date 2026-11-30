@@ -2,7 +2,7 @@
 
 One image that previews what happens in a video: 4–6 panels, one per beat,
 in order. Made only when the user asks to see the video first. The video
-binds it as a reference image (never as its first frame: it is a grid).
+takes it as an `image` reference (never as its first frame: it is a grid).
 Write it in English.
 
 ## Template
@@ -14,8 +14,8 @@ Storyboard sheet for a <N>-second video, on a plain off-white background.
 range under it (0–3s, 3–6s, …).
 
 Subjects, identical in every panel:
-<NAME 1>: <identity block, ≤350 chars> | the <role> from reference_N.
-<NAME 2>: <identity block> | the product from reference_N.
+<NAME 1>: <identity block, ≤350 chars> | the <role> from @ImageN.
+<NAME 2>: <identity block> | the product from @ImageN.
 
 Panel 1 (0–<t>s): <framing>, <camera move>, <action and who>.
 Panel 2 (<t>–<t>s): <framing>, <camera move>, <action and who>.
@@ -51,19 +51,18 @@ from the panels: they show who and what goes in.
   the beats from the last approved storyboard or video prompt in the
   conversation; never fill panels with placeholders.
 - Panels are the video's beats, same order and seconds; they sum to its
-  duration (the seconds the user asked for, or the nearest listed value).
+  duration (the `duration` the video is sent with).
   The video prompt follows the same beats.
 - 4 panels for ≤8s, up to 6 for longer videos.
 - Identity blocks: concrete visual traits (age, build, face, hair, fur,
   wardrobe, colors, signature features with exact counts). The video prompt
-  names the same subjects "the <name> from reference_N".
-- A subject from an uploaded photo is "the <role> from reference_N" in
-  every panel; never redesign it.
+  cites the same subjects from its own `medias`.
+- A subject from an uploaded photo is "the <role> from @ImageN" in
+  every panel, and a saved character is its `@handle`; never redesign it.
 - Each panel is a frame: framing, light, pose. Name the camera move in
   words ("slow push-in"), never draw arrows.
 - Write every panel concretely: what is in it. Never "same as panel 2 of
-  reference_1" — the image model cannot read references that way;
-  reference_N only says who / what must look the same.
+  @Image1" — the image model cannot read references that way;
+  @ImageN only says who / what must look the same.
 - A change to the storyboard keeps every earlier change.
-- Sheet aspect `16:9` if the image model lists it, else the closest wide
-  one it lists.
+- Sheet aspect `16:9`.

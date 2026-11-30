@@ -2,8 +2,8 @@
 
 Four skills ship in this repo. They are one body of instructions for any client that talks to the SocialSight MCP server — Claude, a Google ADK agent, Cursor, Codex. There is no CLI variant.
 
-- **`media-refs`** — turn URLs, local files, and completed jobs into `media_id` values for `params.medias` (external clients; some hosts do not load it)
-- **`video-generation`** — pick the video model and aspect, then write the video prompt; a storyboard preview (4–6 panels) only when the user asks for one
+- **`media-refs`** — turn URLs, social posts, local files, and finished jobs into media for `medias`, with the right role
+- **`video-generation`** — set the call's arguments and write the video prompt for a new clip, an edit, or an extension; a storyboard preview (4–6 panels) only when the user asks for one
 - **`image-generation`** — write full image prompts for stills, edits, storyboards, and cast sheets (no backend prompt enhancer)
 - **`marketing-studio`** — pick the ad mode (UGC, TV spot, explainer, app demo, …) before writing prompts
 
@@ -11,7 +11,9 @@ They chain: import media with `media-refs`, then the clip with `video-generation
 
 ## Prerequisites
 
-Requires the SocialSight MCP server. If `generate_video` or `generate_image` are unavailable, stop and tell the user to connect it.
+Requires the SocialSight MCP server (`https://mcp.socialsight.ai/mcp`). If `generate_video` or `generate_image` are unavailable, stop and tell the user to connect it.
+
+A connection lists every tool set unless its URL names the ones it wants (`?tools=core,upload`). The skills need the `core` set. They also name tools from `upload` (`upload_media`, to send a local file), `characters`, `folders`, `multiverse`, and `account`. The remaining sets are `voices` and `shorts`.
 
 ## Option 1 — copy into the agent skills directory
 
@@ -80,7 +82,7 @@ In your agent, ask:
 
 > "Import this image URL and generate a studio product shot."
 
-The agent should load `media-refs` then `image-generation` (or `video-generation` for a clip — pick the video model and aspect, then the clip), call SocialSight MCP tools, and report a `job_id` without polling.
+The agent should load `media-refs` then `image-generation` (or `video-generation` for a clip), call `import_media` and then `generate_image` with no `model`, and report the `job_id`.
 
 ## Updating
 

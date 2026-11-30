@@ -41,13 +41,14 @@ Ask the agent (yourself):
 
 > "Import this image URL and generate a studio product shot."
 
-You should load `media-refs`, import via `media_import_url`, write a full photographic prompt, submit `generate_image`, report the `job_id`, and stop. Do not call `job_status`.
+You should load `media-refs`, import via `import_media`, write a full photographic prompt, call `generate_image` with flat arguments and no `model`, and report the `job_id`. Where the host shows the SocialSight widget, stop there; otherwise read the result with `get_job`.
 
 If anything fails:
 
 - MCP tools missing → repeat Step 1
 - Skill not found → the copy in Step 2 did not land on `SKILL.md`
-- Submit error about duration/resolution → that is expected catalog behavior; the video-generation skill tells you to query `models_explore`, not to use schema defaults
+- A refused call → its result carries an error `code`; `video-generation/references/errors.md` says what to do on each
+- `import_media` or `get_job` missing → the server is still on its previous tools; this version of the skills needs the new ones
 
 ## Step 4 — Done
 

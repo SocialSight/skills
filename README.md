@@ -27,12 +27,12 @@ More options in [INSTALL.md](./INSTALL.md). Agent-driven install (paste into you
 
 | Skill | Invoke | Description |
 |---|---|---|
-| [`media-refs`](./skills/media-refs) | `/socialsight:media-refs` | Turn URLs, local files, and completed jobs into `media_id` values for `params.medias`. |
-| [`video-generation`](./skills/video-generation) | `/socialsight:video-generation` | Pick the video model and its values, then write the video prompt. A storyboard preview (4–6 panels) only when the user asks for one. |
+| [`media-refs`](./skills/media-refs) | `/socialsight:media-refs` | Turn URLs, social posts, local files, and finished jobs into media for `medias`, with the right role. |
+| [`video-generation`](./skills/video-generation) | `/socialsight:video-generation` | Set the call's arguments and write the video prompt: a new clip, a photo to animate, an edit or an extension. A storyboard preview (4–6 panels) only when the user asks for one. |
 | [`image-generation`](./skills/image-generation) | `/socialsight:image-generation` | Write a full image prompt — studio / lifestyle / editorial stills, edits, storyboards, and cast sheets. |
 | [`marketing-studio`](./skills/marketing-studio) | `/socialsight:marketing-studio` | Pick the ad mode (UGC, tutorial, unboxing, review, showcase, TV spot, try-on, conceptual, explainer, app demo) before the prompts. |
 
-They chain: import with `media-refs`, pick the video model and aspect (`video-generation`), then the clip. A storyboard (`image-generation`) comes first only when the user asks to see the video before it is made. The catalog is **not** duplicated here. Agents query `models_explore` at runtime so values cannot drift. `media-refs` stays in the repo for external clients; some hosts do not load it.
+They chain: import with `media-refs`, then the clip with `video-generation`. A storyboard (`image-generation`) comes first only when the user asks to see the video before it is made. The catalog is **not** duplicated here: a call with no `model` uses the right default, and `list_models` answers when the user asks about other models. The tools' own descriptions carry their arguments; the skills carry the workflow and the judgement.
 
 ### Image treatments
 
@@ -51,9 +51,11 @@ They chain: import with `media-refs`, pick the video model and aspect (`video-ge
 
 | What you want | Skill | Note |
 |---|---|---|
-| Import a URL or local file | `media-refs` | `params.medias[].value` is a `media_id` or completed `job_id`, never a URL |
-| Chain a following clip from the last frame | `media-refs` | Use MediaItem `last_frame_media_id` as `start_image` |
-| Make a video | `video-generation` | Pick video model + aspect via `models_explore`, then the clip; never send schema defaults. Storyboard first only on request |
+| Import a URL, a social post, or a local file | `media-refs` | A media is a `media_id` or a finished `job_id`, never a URL |
+| Make a video | `video-generation` | Leave `model` out; send the aspect ratio and length. Storyboard first only on request |
+| Edit or extend a clip | `video-generation` | `task`: `edit`, `extend`, or `extend_before`, with the clip as `role: "video"` |
 | Studio / lifestyle / editorial still, storyboard, cast sheet | `image-generation` | Prompts are written in full — no backend enhancer |
 | Ad feel (UGC, TV spot, explainer, …) | `marketing-studio` | Pick one mode from the user's words |
-| How a job is started and paid | host rule, else `video-generation/references/submit.md` | Some hosts save a plan and submit later |
+| Start a job, read its result, price a call | `video-generation/references/submit.md` | `get_job` for a result; `estimate_cost` only when the user asks the price, in tokens |
+| A refused call or a failed job | `video-generation/references/errors.md` | Act on the error's `code` |
+| Characters, voices, speech and music, Multiverse | no skill | The tools' descriptions are enough: `create_character`, `generate_audio`, `create_voice`, `multiverse_cast` |
