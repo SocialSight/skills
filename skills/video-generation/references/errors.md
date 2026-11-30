@@ -1,31 +1,36 @@
 # Errors
 
-## Insufficient credits
+## A refused call
 
-A submit that the account cannot afford fails with HTTP 402 (no `job_id`, no
-debit). Keep any jobs already started in the same batch; report which
-generation failed and ask the user to top up — do not cancel earlier jobs or
-retry the same paid call.
+A call that is refused returns no `job_id`. Its result is
+`{"error": {"code", "message", ...}}`: act on `code`, and use `message` for
+what to tell the user.
 
-## Parameter outside catalog `options`
-
-The request was rejected before a job existed. Change the request: pick a value from `parameters[].options`, `durations`, `resolutions`, or `aspect_ratios`. Do not resubmit the same payload.
-
-## `count != 1`
-
-The schema allows 1–4; anything above 1 is rejected. Omit `count` or set it to `1`. For N variations, make N separate `generate_video` calls (submit each, report each `job_id`).
-
-## Job `status: "error"`
-
-The job was created and then failed. The payload includes `error_code` and `retryable`.
-
-| What happened | What to do |
+| `code` | What to do |
 |---|---|
-| Parameter / validation rejection (no job, or a clear invalid-value error) | Change the request. Do not resubmit as-is. |
-| Seedance `InvalidParameter` / `image_url` aspect ratio outside 0.39–2.50 | Drop or replace that still (see constraints). Do not retry the same medias. |
-| Job `status: "error"` and `retryable` is true | Resubmit the same payload as-is, once. |
-| Two identical failures | Change the prompt or parameters. Do not loop. |
+| `INSUFFICIENT_CREDITS` | Not enough tokens. Keep the jobs already started, send no more, say which one did not start, and give `upgrade_url`. Do not retry the same paid call. |
+| `PLAN_REQUIRED` | Their plan does not include the model they named. Say so, give `upgrade_url`, and offer a model their plan has. Do not switch unasked. |
+| `CONTENT_MODERATION` | The prompt or a media was blocked. Say the generation was moderated and offer to change it. Do not send it again as it is. |
+| `CONCURRENCY_LIMIT` | Their plan's running generations are full. Keep what started. Send the rest when a running job finishes (`get_job`); if you are not waiting, say which ones did not start and why. `upgrade_url`, when present, raises the limit. |
+| `UNKNOWN_MODEL` | SocialSight has no such model. Say so and offer the closest in `allowed`. Never use another in its place unasked. |
+| `INVALID_ARGUMENT` | `argument` names what is wrong and `allowed`, when present, what it takes. Fix that and call again; never send the same call twice. With no model named and `argument: "model"`, the default cannot make this: pass one from `allowed` and say which. |
+| `MEDIA_NOT_READY` | The media is a job still running, or an upload whose bytes were not sent. Wait `poll_after_seconds` and call again. |
+| `MEDIA_NOT_FOUND` | Not the user's media, nor a job that made any. Import it (skill `media-refs`) or find it with `list_media`. |
+| `RATE_LIMITED`, `UPSTREAM_FAILURE` | Try once more after a short wait. If it fails again, say so and stop. |
+| `AUTH_EXPIRED` | Ask the user to reconnect SocialSight. |
+| `ACCOUNT_INACTIVE`, `FORBIDDEN` | Nothing to retry: tell the user what the message says. |
+| `TOOL_SET_NOT_LISTED` | The tool is in a set this connection does not list (`tool_set`). Tell the user to add it to the MCP URL, as in `?tools=core,<set>`. |
 
-`retryable` on a **non-terminal** job (`pending` / `processing`) only means "poll later". The client does that — you do not call `job_status` after submit.
+## A job that failed
 
-After submit, `polling` is `"client_side"` and `agent_action` is `"report_job_id_and_stop"`: do not poll that job. Once the planned calls are submitted (or the first 402 stopped them), report the `job_id`s and end the turn, even when you expect the widget to show an error later.
+The job was started and then failed: `get_job` answers `status: "error"`
+with `error.code` and `error.message`. Tell the user why. Do not start it
+again unasked, and never the same way twice: change what the message names.
+
+## Seedance and very wide or very tall stills
+
+Seedance takes a reference, start, or end still only between 2:5 and 5:2
+(a panorama is too wide). This is the still's own shape, not
+`aspect_ratio`. When the video needs that still (the photo to animate, or
+its only reference), ask for a crop closer to 9:16, 1:1, or 16:9.
+Otherwise leave it out and say so. Never resend the same media as it is.

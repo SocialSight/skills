@@ -2,7 +2,7 @@
 
 Write every prompt in full. Name the lens (or focal length and distance), the light quality (softbox, hard noon, window bounce), the surface the product sits on or against, and the atmosphere (haze, air, color temperature). Short adjective stacks fail on this API because nothing downstream expands them.
 
-Pass product or identity stills as `params.medias[].value` after importing them (skill `media-refs`). `generate_image` ignores `role`.
+Pass product or identity stills in `medias` after importing them (skill `media-refs`), and cite them in the prompt as `@Image1`, `@Image2`, in that order.
 
 ## Studio product shot
 
@@ -42,7 +42,7 @@ Pass product or identity stills as `params.medias[].value` after importing them 
 
 ## Moodboard
 
-**Framing.** Vertical 2:3 (or the catalog ratio closest to a pin). Art-directed still that could sit on a moodboard: overlapping objects, fabric, fragment of architecture, not a single packshot.
+**Framing.** Vertical 2:3. Art-directed still that could sit on a moodboard: overlapping objects, fabric, fragment of architecture, not a single packshot.
 
 **Lighting.** Directional and graphic — hard slat light, colored gel, or overcast north light. Mood first, catalog second.
 
@@ -54,7 +54,7 @@ Pass product or identity stills as `params.medias[].value` after importing them 
 
 ## Hero banner
 
-**Framing.** Wide (16:9 or 21:9 from the catalog). Subject on the visual third; empty field for headline. Horizon low or high on purpose, never through the product.
+**Framing.** Wide (16:9 or 21:9). Subject on the visual third; empty field for headline. Horizon low or high on purpose, never through the product.
 
 **Lighting.** Cinematic key, controlled flare optional. Separate subject from the field with rim or haze.
 
