@@ -71,15 +71,21 @@ Written as [references/dialog.md](references/dialog.md) sets out. In short:
 
 - English. The story is the video they asked for; a later message changes
   only what it names.
-- Never name the model. Media is cited, never re-described: "the <name>
-  from @Image1", a character as `@handle`.
-- ≤8s or one beat → SHORT (timed beats). Longer → FULL. One camera move
-  per beat ([references/motion.md](references/motion.md)).
+- Never name the model, and never write a setting into the prompt (ratio,
+  seconds, resolution, sound on or off): those are arguments. Media is
+  cited, never re-described: "the <name> from @Image1", a character as
+  `@handle`.
+- A first line for the whole video (look, sound, text), then the shots:
+  one beat and one camera move each
+  ([references/motion.md](references/motion.md)), about 2–5 seconds, headed
+  by whole-second ranges that cover the length (`Shot 2 (3-7s):`). A cause
+  comes before its reaction, sound is written in the shot it belongs to,
+  and the last shot holds the final image.
 - An ad takes one feel from their words (skill `marketing-studio`), said in
   plain words, never the slug.
-- An edit states only the change: who or what replaces what, and any new
-  lines or captions. No header, shot list, beats, camera moves, or
-  location: the model would make that video instead of editing the clip.
+- An edit states only the change and that everything else stays: who or
+  what replaces what, and any new lines or captions. No first line, shot
+  list, camera moves, or location: the model would make that video instead of editing the clip.
   New speech or on-screen text is written out in full: each line in quotes,
   in order, short enough for the clip; subtitles are those same words.
 - Several takes of one prompt are `count` (up to 4, each its own job and

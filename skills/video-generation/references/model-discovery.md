@@ -35,6 +35,6 @@ The answer is `columns`, one row per model, and a `legend`.
 - **No model named:** send what the user asked for. The server uses a
   default that makes it, or refuses with the models that can.
 - **A model named:** use the closest value it lists and say so in one
-  line, with the timed beats rewritten to sum to it.
+  line, with the shots rewritten to cover it.
 
 Never split one request into several clips to reach a length.

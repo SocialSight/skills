@@ -44,9 +44,9 @@ the user asks for another.
   [references/storyboard.md](../image-generation/references/storyboard.md)).
   A cast sheet is only for an explicit character / product sheet ask
   ([references/cast-sheet.md](../image-generation/references/cast-sheet.md)).
-- Video beats follow skill `video-generation`,
+- Video shots follow skill `video-generation`,
   [references/motion.md](../video-generation/references/motion.md): camera ·
-  action · motion · sound, one camera move per beat.
+  action · motion · sound, one camera move per shot.
 - Sound and text follow the user's words, not the mode's column, when they
   differ. The lines and the on-screen text live in the prompt
   (`video-generation` / `dialog.md`, "On-screen text").
