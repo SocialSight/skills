@@ -13,7 +13,7 @@ They chain: import media with `media-refs`, then the clip with `video-generation
 
 Requires the SocialSight MCP server (`https://mcp.socialsight.ai/mcp`). If `generate_video` or `generate_image` are unavailable, stop and tell the user to connect it.
 
-A connection lists every tool set unless its URL names the ones it wants (`?tools=core,upload`). The skills use the `core` set, and the `upload` set to send a local file (`upload_media`). The other sets are `characters`, `voices`, `folders`, `multiverse`, `shorts`, and `account`.
+A connection lists every tool set unless its URL names the ones it wants (`?tools=core,upload`). The skills need the `core` set. They also name tools from `upload` (`upload_media`, to send a local file), `characters`, `folders`, `multiverse`, and `account`. The remaining sets are `voices` and `shorts`.
 
 ## Option 1 — copy into the agent skills directory
 
